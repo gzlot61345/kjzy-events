@@ -43,10 +43,10 @@ class Page(HTMLParser):
             self.scripts.append("".join(self._parts))
             self._script = False
 
-def json_events(node):
+def json_events(node, page_url=None):
     if isinstance(node, list):
         for v in node:
-            yield from json_events(v)
+            yield from json_events(v, page_url)
     elif isinstance(node, dict):
         typ = node.get("@type", [])
         if isinstance(typ, str):
@@ -56,12 +56,12 @@ def json_events(node):
             if isinstance(loc, list):
                 loc = loc[0] if loc else None
             yield {"title": node.get("name"), "start_date": node.get("startDate"),
-                   "end_date": node.get("endDate"), "event_url": node.get("url"),
+                   "end_date": node.get("endDate"), "event_url": node.get("url") or (node.get("mainEntityOfPage") if isinstance(node.get("mainEntityOfPage"), str) else None) or page_url,
                    "venue": loc.get("name") if isinstance(loc, dict) else None,
                    "format": "jsonld"}
         for key in ("@graph", "mainEntity", "itemListElement", "event", "events", "subEvent", "subjectOf"):
             if key in node:
-                yield from json_events(node[key])
+                yield from json_events(node[key], page_url)
 
 def fetch(url):
     req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; KJZYCalendarCollector/1.0)",
@@ -207,7 +207,10 @@ def inspect(item):
                             row["events"].append(candidate)
                     for script in subpage.scripts:
                         try:
-                            row["events"].extend(json_events(json.loads(script)))
+                            records = list(json_events(json.loads(script)))
+                            if len(records) == 1:
+                                records = list(json_events(json.loads(script), final))
+                            row["events"].extend(records)
                         except (ValueError, TypeError):
                             continue
                 except Exception as exc:
