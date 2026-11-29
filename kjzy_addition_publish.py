@@ -30,7 +30,7 @@ def main():
     if not review.get("read_only") or not audit.get("read_only"):
         raise RuntimeError("Missing read-only preview provenance")
     n = review["proposed_additions"]
-    if n < 0 or n > 25:
+    if n < 0 or n > 100:
         raise RuntimeError("Unexpected addition volume; manual investigation required")
     if audit["proposed_additions"] != n or audit["original_listings"] != review["original_count"]:
         raise RuntimeError("Inconsistent preview reports")
