@@ -120,6 +120,12 @@ def collected_report():
             url = event.get("url")
             if isinstance(url, str) and url.strip() and bases.get(source["source"]):
                 event["url"] = urljoin(bases[source["source"]], html.unescape(url.strip()))
+    # Normalize structured URL objects without guessing missing links.
+    for source in report["sources"]:
+        for event in source.get("sample_events", []):
+            url = event.get("url")
+            if isinstance(url, str) and url.startswith("http://"):
+                event["url"] = "https://" + url[7:]
     # Recover date-only records only from an unambiguous timed record
     # for the same event, date and direct URL. Never invent a start time.
     timed = {}
