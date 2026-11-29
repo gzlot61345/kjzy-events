@@ -10,7 +10,7 @@ from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, urljoin
 from zoneinfo import ZoneInfo
 
 class CalendarLinks(HTMLParser):
@@ -96,6 +96,30 @@ def collected_report():
                        "location": event.get("location") or event.get("venue") or ""}
                       for event in source.get("events", [])]
             report["sources"].append({"source": source["source"], "sample_events": events})
+    # Feed official API candidates into the same independent verification pipeline.
+    for source in report["sources"]:
+        for pilot in source.get("pilot_endpoints", []):
+            if "/wp-json/" not in pilot.get("endpoint", ""):
+                continue
+            for event in pilot.get("events", []):
+                start = event.get("start_date") or ""
+                try:
+                    dt = datetime.fromisoformat(start)
+                    if dt.tzinfo is None and event.get("timezone"):
+                        dt = dt.replace(tzinfo=ZoneInfo(event["timezone"]))
+                    start = dt.isoformat()
+                except (ValueError, TypeError, KeyError):
+                    pass
+                source.setdefault("sample_events", []).append({
+                    **event, "start_date": start,
+                    "location": ", ".join(str(v) for v in (event.get("venue"), event.get("city")) if v),
+                })
+    bases = {s["source"]: s.get("url", "") for s in report["sources"] if s.get("url")}
+    for source in report["sources"]:
+        for event in source.get("sample_events", []):
+            url = event.get("url")
+            if isinstance(url, str) and url.strip() and bases.get(source["source"]):
+                event["url"] = urljoin(bases[source["source"]], html.unescape(url.strip()))
     return report
 
 def main():
