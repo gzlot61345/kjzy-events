@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 LIMIT = 1100000
 FEEDS_PER_SOURCE = 5
-DETAIL_PAGES_PER_SOURCE = 12
+DETAIL_PAGES_PER_SOURCE = 36
 EVENT_LINK = re.compile(r"(event|concert|show|performance|festival|ticket|calendar)", re.I)
 WORKERS = 6
 FEED_HINT = re.compile(r"(?:\.ics(?:$|\?)|/feed/?(?:$|\?)|ical|webcal)", re.I)
@@ -248,9 +248,9 @@ def inspect(item):
 
 def main():
     registry = json.loads(Path("kjzy_sources.json").read_text(encoding="utf-8"))["sources"]
-    registry = [{"source": item["name"], "url": item["url"]} for item in registry if item["priority"]]
-    if len(registry) != 8:
-        raise RuntimeError("Expected eight priority sources in kjzy_sources.json")
+    registry = [{"source": item["name"], "url": item["url"]} for item in registry]
+    if len(registry) != 31:
+        raise RuntimeError("Expected 31 sources in kjzy_sources.json")
     rows = [None] * len(registry)
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         futures = {pool.submit(inspect, item): i for i, item in enumerate(registry)}
