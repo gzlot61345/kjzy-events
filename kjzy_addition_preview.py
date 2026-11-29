@@ -26,8 +26,10 @@ def valid_event(event, now):
         return None, "invalid_event_link"
     try:
         dt = datetime.fromisoformat(start.replace("Z", "+00:00"))
+        if not re.search(r"[T ]\d{2}:\d{2}", start):
+            return None, "start_time_missing"
         if dt.tzinfo is None:
-            return None, "time_zone_missing"
+            dt = dt.replace(tzinfo=PACIFIC)
         dt = dt.astimezone(PACIFIC)
     except ValueError:
         return None, "invalid_start_date"
