@@ -7,6 +7,7 @@ on:
       - 'kjzy_shared_collector.py'
       - 'refresh_summary.json'
       - 'kjzy_priority_sources.txt'
+      - 'kjzy_sources.json'
       - '.github/workflows/kjzy-collector-audit.yml'
   schedule:
     - cron: '15 11 * * *'
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Collect candidates from eight priority sources
+      - name: Collect candidates from configured sources
         run: python kjzy_shared_collector.py
       - name: Screen candidate dates and existing calendar links
         run: |
@@ -201,7 +202,11 @@ jobs:
           import json
           from collections import Counter
           data = json.load(open('kjzy_shared_collector_report.json'))
-          assert data['sources_checked'] == 8, 'Priority source inventory incomplete'
+          expected = json.load(open('kjzy_sources.json'))['sources']
+          assert expected, 'Source inventory is empty'
+          assert data['sources_checked'] == len(expected), 'Source inventory incomplete'
+          assert Counter(s['source'] for s in data['sources']) == Counter(s['source'] for s in expected), 'Source names do not match inventory'
+          print('Configured sources checked:', data['sources_checked'])
           print('Sources with candidates:', data['sources_with_candidates'])
           print('Unverified event records:', data['total_candidates'])
           print('Source statuses:', dict(Counter(s['status'] for s in data['sources'])))
@@ -210,7 +215,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kjzy-eight-source-collector-audit
+          name: kjzy-all-source-collector-audit
           path: |
             kjzy_shared_collector_report.json
             kjzy_priority_screen_report.json
