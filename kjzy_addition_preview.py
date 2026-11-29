@@ -65,6 +65,13 @@ def main():
     print("KJZY AUTOMATIC ADDITION SAFETY PREVIEW")
     print("Current listings:", parser.event_count)
     print("Review totals:", json.dumps(counts, sort_keys=True))
+    skipped = {}
+    for row in rows:
+        if row["status"] == "skipped":
+            key = (row["source"], row["reason"])
+            skipped[key] = skipped.get(key, 0) + 1
+    for (source, reason), count in sorted(skipped.items()):
+        print("SKIP REASON:", source, "|", reason, "|", count)
     for row in rows:
         if row["status"] == "needs_event_page_verification":
             print("VERIFY:", json.dumps(row, ensure_ascii=False))
