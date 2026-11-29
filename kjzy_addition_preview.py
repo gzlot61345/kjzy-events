@@ -11,10 +11,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
-from kjzy_candidate_review import CalendarLinks, review_match, normalize
+from kjzy_candidate_review import CalendarLinks, review_match, normalize, collected_report
 
 PACIFIC = ZoneInfo("America/Los_Angeles")
-APPROVED_SOURCES = {"KJZY Community Calendar 2 / Sonoma Media Group", "Sebastopol Community Calendar"}
 
 def valid_event(event, now):
     title = html.unescape(str(event.get("title", "")).strip())
@@ -40,14 +39,12 @@ def valid_event(event, now):
 
 def main():
     now = datetime.now(PACIFIC)
-    sources = json.loads(Path("kjzy_all_sources_report.json").read_text(encoding="utf-8"))["sources"]
+    sources = collected_report()["sources"]
     calendar = Path("SC_Events.html").read_text(encoding="utf-8")
     parser = CalendarLinks()
     parser.feed(calendar)
     rows, seen = [], set()
     for source in sources:
-        if source["source"] not in APPROVED_SOURCES:
-            continue
         for event in source.get("sample_events", []):
             candidate, error = valid_event(event, now)
             if error:
