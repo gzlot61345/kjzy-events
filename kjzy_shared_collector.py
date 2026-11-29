@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 LIMIT = 1100000
 FEEDS_PER_SOURCE = 5
-DETAIL_PAGES_PER_SOURCE = 12
+DETAIL_PAGES_PER_SOURCE = 36
 EVENT_LINK = re.compile(r"(event|concert|show|performance|festival|ticket|calendar)", re.I)
 WORKERS = 6
 FEED_HINT = re.compile(r"(?:\.ics(?:$|\?)|/feed/?(?:$|\?)|ical|webcal)", re.I)
@@ -43,10 +43,10 @@ class Page(HTMLParser):
             self.scripts.append("".join(self._parts))
             self._script = False
 
-def json_events(node):
+def json_events(node, page_url=None):
     if isinstance(node, list):
         for v in node:
-            yield from json_events(v)
+            yield from json_events(v, page_url)
     elif isinstance(node, dict):
         typ = node.get("@type", [])
         if isinstance(typ, str):
@@ -56,12 +56,12 @@ def json_events(node):
             if isinstance(loc, list):
                 loc = loc[0] if loc else None
             yield {"title": node.get("name"), "start_date": node.get("startDate"),
-                   "end_date": node.get("endDate"), "event_url": node.get("url"),
+                   "end_date": node.get("endDate"), "event_url": node.get("url") or (node.get("mainEntityOfPage") if isinstance(node.get("mainEntityOfPage"), str) else None) or page_url,
                    "venue": loc.get("name") if isinstance(loc, dict) else None,
                    "format": "jsonld"}
         for key in ("@graph", "mainEntity", "itemListElement", "event", "events", "subEvent", "subjectOf"):
             if key in node:
-                yield from json_events(node[key])
+                yield from json_events(node[key], page_url)
 
 def fetch(url):
     req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; KJZYCalendarCollector/1.0)",
@@ -86,10 +86,22 @@ def ics_events(body, source_url):
             event = None
         elif event is not None and ":" in line:
             key, val = line.split(":", 1)
+            params = key
             key = key.split(";", 1)[0].upper()
             field = {"SUMMARY": "title", "DTSTART": "start_date", "DTEND": "end_date",
                      "LOCATION": "venue", "URL": "event_url", "RRULE": "recurrence_rule"}.get(key)
             if field:
+                if key in ("DTSTART", "DTEND") and re.fullmatch(r"\d{8}T\d{6}Z?", val):
+                    dt = datetime.strptime(val.rstrip("Z"), "%Y%m%dT%H%M%S")
+                    tz = re.search(r"TZID=([^;:]+)", params)
+                    try:
+                        if val.endswith("Z"):
+                            dt = dt.replace(tzinfo=ZoneInfo("UTC"))
+                        elif tz:
+                            dt = dt.replace(tzinfo=ZoneInfo(tz.group(1).strip('"')))
+                        val = dt.isoformat()
+                    except KeyError:
+                        pass
                 event[field] = val[:500]
     return result
 
@@ -195,7 +207,10 @@ def inspect(item):
                             row["events"].append(candidate)
                     for script in subpage.scripts:
                         try:
-                            row["events"].extend(json_events(json.loads(script)))
+                            records = list(json_events(json.loads(script)))
+                            if len(records) == 1:
+                                records = list(json_events(json.loads(script), final))
+                            row["events"].extend(records)
                         except (ValueError, TypeError):
                             continue
                 except Exception as exc:
@@ -248,9 +263,9 @@ def inspect(item):
 
 def main():
     registry = json.loads(Path("kjzy_sources.json").read_text(encoding="utf-8"))["sources"]
-    registry = [{"source": item["name"], "url": item["url"]} for item in registry if item["priority"]]
-    if len(registry) != 8:
-        raise RuntimeError("Expected eight priority sources in kjzy_sources.json")
+    registry = [{"source": item["name"], "url": item["url"]} for item in registry]
+    if len(registry) != 31:
+        raise RuntimeError("Expected 31 sources in kjzy_sources.json")
     rows = [None] * len(registry)
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         futures = {pool.submit(inspect, item): i for i, item in enumerate(registry)}

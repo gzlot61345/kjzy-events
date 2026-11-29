@@ -10,7 +10,7 @@ from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, urljoin
 from zoneinfo import ZoneInfo
 
 class CalendarLinks(HTMLParser):
@@ -87,8 +87,102 @@ def date_status(value, today):
     except (ValueError, TypeError):
         return "date_unverified"
 
-def main():
+def collected_report():
     report = json.loads(Path("kjzy_all_sources_report.json").read_text(encoding="utf-8"))
+    shared = Path("kjzy_shared_collector_report.json")
+    if shared.exists():
+        for source in json.loads(shared.read_text(encoding="utf-8"))["sources"]:
+            events = [{**event, "url": event.get("url") or event.get("event_url") or "",
+                       "location": event.get("location") or event.get("venue") or ""}
+                      for event in source.get("events", [])]
+            report["sources"].append({"source": source["source"], "sample_events": events})
+    # Feed official API candidates into the same independent verification pipeline.
+    for source in report["sources"]:
+        for pilot in source.get("pilot_endpoints", []):
+            if "/wp-json/" not in pilot.get("endpoint", ""):
+                continue
+            for event in pilot.get("events", []):
+                start = event.get("start_date") or ""
+                try:
+                    dt = datetime.fromisoformat(start)
+                    if dt.tzinfo is None and event.get("timezone"):
+                        dt = dt.replace(tzinfo=ZoneInfo(event["timezone"]))
+                    start = dt.isoformat()
+                except (ValueError, TypeError, KeyError):
+                    pass
+                source.setdefault("sample_events", []).append({
+                    **event, "start_date": start,
+                    "location": ", ".join(str(v) for v in (event.get("venue"), event.get("city")) if v),
+                })
+    bases = {s["source"]: s.get("url", "") for s in report["sources"] if s.get("url")}
+    for source in report["sources"]:
+        for event in source.get("sample_events", []):
+            url = event.get("url")
+            if isinstance(url, str) and url.strip() and bases.get(source["source"]):
+                event["url"] = urljoin(bases[source["source"]], html.unescape(url.strip()))
+    # Recover missing fields from official direct event pages, not assumed venues.
+    from kjzy_shared_collector import fetch, Page, json_events
+    from concurrent.futures import ThreadPoolExecutor
+    def enrich(event):
+        url = event.get("url") or ""
+        if not isinstance(url, str) or not url.startswith("https://"):
+            return
+        if event.get("location") and re.search(r"[T ]\d{2}:\d{2}", str(event.get("start_date") or "")):
+            return
+        try:
+            final, kind, body = fetch(url)
+            page = Page()
+            page.feed(body)
+            matches = []
+            for script in page.scripts:
+                for item in json_events(json.loads(script)):
+                    if similarity(item.get("title"), event.get("title")) >= .92 and str(item.get("start_date") or "")[:10] == str(event.get("start_date") or "")[:10]:
+                        matches.append(item)
+            if len(matches) == 1:
+                item = matches[0]
+                if not event.get("location") and item.get("venue"):
+                    event["location"] = item["venue"]
+                if not re.search(r"[T ]\d{2}:\d{2}", str(event.get("start_date") or "")) and re.search(r"[T ]\d{2}:\d{2}", str(item.get("start_date") or "")):
+                    event["start_date"] = item["start_date"]
+        except Exception:
+            return
+    targets = [e for s in report["sources"] if s["source"].startswith("Luther Burbank Center") for e in s.get("sample_events", [])]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(enrich, targets[:100]))
+    # Normalize structured URL objects without guessing missing links.
+    for source in report["sources"]:
+        for event in source.get("sample_events", []):
+            url = event.get("url")
+            if isinstance(url, str) and url.startswith("http://"):
+                event["url"] = "https://" + url[7:]
+    # Recover date-only records only from an unambiguous timed record
+    # for the same event, date and direct URL. Never invent a start time.
+    timed = {}
+    for source in report["sources"]:
+        for event in source.get("sample_events", []):
+            start = str(event.get("start_date") or "")
+            url = event.get("url") or ""
+            if url and re.search(r"[T ]\d{2}:\d{2}", start):
+                try:
+                    dt = datetime.fromisoformat(start.replace("Z", "+00:00"))
+                    dt = dt.replace(tzinfo=dt.tzinfo or ZoneInfo("America/Los_Angeles"))
+                    key = (normalize(event.get("title")), start[:10], canonical_url(url))
+                    timed.setdefault(key, set()).add(dt.astimezone(ZoneInfo("America/Los_Angeles")).isoformat())
+                except ValueError:
+                    pass
+    for source in report["sources"]:
+        for event in source.get("sample_events", []):
+            start = str(event.get("start_date") or "")
+            url = event.get("url") or ""
+            if url and re.fullmatch(r"\d{4}-\d{2}-\d{2}", start):
+                key = (normalize(event.get("title")), start, canonical_url(url))
+                options = timed.get(key, set())
+                if len(options) == 1:
+                    event["start_date"] = next(iter(options))
+    return report
+
+def main():
+    report = collected_report()
     parser = CalendarLinks()
     parser.feed(Path("SC_Events.html").read_text(encoding="utf-8"))
     today = datetime.now(ZoneInfo("America/Los_Angeles")).date()

@@ -41,6 +41,8 @@ def check(row):
                 venue = str(location.get("name", "")) if isinstance(location, dict) else str(location)
                 try:
                     dt = datetime.fromisoformat(start.replace("Z", "+00:00"))
+                    if dt.tzinfo is None and len(start) > 10:
+                        dt = dt.replace(tzinfo=PACIFIC)
                     event_date = dt.astimezone(PACIFIC).date().isoformat() if dt.tzinfo else start[:10]
                 except ValueError:
                     event_date = ""

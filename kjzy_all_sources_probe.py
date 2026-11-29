@@ -156,9 +156,11 @@ def pilot(item):
                 record["total_pages"] = payload.get("total_pages")
                 for event in payload.get("events", []):
                     venue = event.get("venue") or {}
+                    if isinstance(venue, list):
+                        venue = next((v for v in venue if isinstance(v, dict)), {})
                     if not isinstance(venue, dict):
                         venue = {}
-                    record["events"].append({"title": event.get("title"), "start_date": event.get("start_date"), "timezone": event.get("timezone"), "url": event.get("url"), "venue": venue.get("venue"), "city": venue.get("city")})
+                    record["events"].append({"title": event.get("title"), "start_date": event.get("start_date"), "timezone": event.get("timezone"), "url": event.get("url"), "venue": venue.get("venue") or venue.get("name"), "city": venue.get("city")})
             else:
                 parser = Markup()
                 parser.feed(raw.decode("utf-8", errors="replace"))
