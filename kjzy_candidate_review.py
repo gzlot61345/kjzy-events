@@ -120,6 +120,35 @@ def collected_report():
             url = event.get("url")
             if isinstance(url, str) and url.strip() and bases.get(source["source"]):
                 event["url"] = urljoin(bases[source["source"]], html.unescape(url.strip()))
+    # Recover missing fields from official direct event pages, not assumed venues.
+    from kjzy_shared_collector import fetch, Page, json_events
+    from concurrent.futures import ThreadPoolExecutor
+    def enrich(event):
+        url = event.get("url") or ""
+        if not isinstance(url, str) or not url.startswith("https://"):
+            return
+        if event.get("location") and re.search(r"[T ]\d{2}:\d{2}", str(event.get("start_date") or "")):
+            return
+        try:
+            final, kind, body = fetch(url)
+            page = Page()
+            page.feed(body)
+            matches = []
+            for script in page.scripts:
+                for item in json_events(json.loads(script)):
+                    if similarity(item.get("title"), event.get("title")) >= .92 and str(item.get("start_date") or "")[:10] == str(event.get("start_date") or "")[:10]:
+                        matches.append(item)
+            if len(matches) == 1:
+                item = matches[0]
+                if not event.get("location") and item.get("venue"):
+                    event["location"] = item["venue"]
+                if not re.search(r"[T ]\d{2}:\d{2}", str(event.get("start_date") or "")) and re.search(r"[T ]\d{2}:\d{2}", str(item.get("start_date") or "")):
+                    event["start_date"] = item["start_date"]
+        except Exception:
+            return
+    targets = [e for s in report["sources"] if s["source"].startswith("Luther Burbank Center") for e in s.get("sample_events", [])]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(enrich, targets[:100]))
     # Normalize structured URL objects without guessing missing links.
     for source in report["sources"]:
         for event in source.get("sample_events", []):
