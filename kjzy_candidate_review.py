@@ -92,7 +92,10 @@ def collected_report():
     shared = Path("kjzy_shared_collector_report.json")
     if shared.exists():
         for source in json.loads(shared.read_text(encoding="utf-8"))["sources"]:
-            report["sources"].append({"source": source["source"], "sample_events": source.get("events", [])})
+            events = [{**event, "url": event.get("url") or event.get("event_url") or "",
+                       "location": event.get("location") or event.get("venue") or ""}
+                      for event in source.get("events", [])]
+            report["sources"].append({"source": source["source"], "sample_events": events})
     return report
 
 def main():
