@@ -87,8 +87,16 @@ def date_status(value, today):
     except (ValueError, TypeError):
         return "date_unverified"
 
-def main():
+def collected_report():
     report = json.loads(Path("kjzy_all_sources_report.json").read_text(encoding="utf-8"))
+    shared = Path("kjzy_shared_collector_report.json")
+    if shared.exists():
+        for source in json.loads(shared.read_text(encoding="utf-8"))["sources"]:
+            report["sources"].append({"source": source["source"], "sample_events": source.get("events", [])})
+    return report
+
+def main():
+    report = collected_report()
     parser = CalendarLinks()
     parser.feed(Path("SC_Events.html").read_text(encoding="utf-8"))
     today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
