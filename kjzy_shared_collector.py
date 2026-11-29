@@ -86,10 +86,22 @@ def ics_events(body, source_url):
             event = None
         elif event is not None and ":" in line:
             key, val = line.split(":", 1)
+            params = key
             key = key.split(";", 1)[0].upper()
             field = {"SUMMARY": "title", "DTSTART": "start_date", "DTEND": "end_date",
                      "LOCATION": "venue", "URL": "event_url", "RRULE": "recurrence_rule"}.get(key)
             if field:
+                if key in ("DTSTART", "DTEND") and re.fullmatch(r"\d{8}T\d{6}Z?", val):
+                    dt = datetime.strptime(val.rstrip("Z"), "%Y%m%dT%H%M%S")
+                    tz = re.search(r"TZID=([^;:]+)", params)
+                    try:
+                        if val.endswith("Z"):
+                            dt = dt.replace(tzinfo=ZoneInfo("UTC"))
+                        elif tz:
+                            dt = dt.replace(tzinfo=ZoneInfo(tz.group(1).strip('"')))
+                        val = dt.isoformat()
+                    except KeyError:
+                        pass
                 event[field] = val[:500]
     return result
 
