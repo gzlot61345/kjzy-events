@@ -120,6 +120,30 @@ def collected_report():
             url = event.get("url")
             if isinstance(url, str) and url.strip() and bases.get(source["source"]):
                 event["url"] = urljoin(bases[source["source"]], html.unescape(url.strip()))
+    # Recover date-only records only from an unambiguous timed record
+    # for the same event, date and direct URL. Never invent a start time.
+    timed = {}
+    for source in report["sources"]:
+        for event in source.get("sample_events", []):
+            start = str(event.get("start_date") or "")
+            url = event.get("url") or ""
+            if url and re.search(r"[T ]\d{2}:\d{2}", start):
+                try:
+                    dt = datetime.fromisoformat(start.replace("Z", "+00:00"))
+                    dt = dt.replace(tzinfo=dt.tzinfo or ZoneInfo("America/Los_Angeles"))
+                    key = (normalize(event.get("title")), start[:10], canonical_url(url))
+                    timed.setdefault(key, set()).add(dt.astimezone(ZoneInfo("America/Los_Angeles")).isoformat())
+                except ValueError:
+                    pass
+    for source in report["sources"]:
+        for event in source.get("sample_events", []):
+            start = str(event.get("start_date") or "")
+            url = event.get("url") or ""
+            if url and re.fullmatch(r"\d{4}-\d{2}-\d{2}", start):
+                key = (normalize(event.get("title")), start, canonical_url(url))
+                options = timed.get(key, set())
+                if len(options) == 1:
+                    event["start_date"] = next(iter(options))
     return report
 
 def main():
