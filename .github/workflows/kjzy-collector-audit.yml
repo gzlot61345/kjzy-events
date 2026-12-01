@@ -205,7 +205,7 @@ jobs:
           expected = json.load(open('kjzy_sources.json'))['sources']
           assert expected, 'Source inventory is empty'
           assert data['sources_checked'] == len(expected), 'Source inventory incomplete'
-          assert Counter(s['source'] for s in data['sources']) == Counter(s['source'] for s in expected), 'Source names do not match inventory'
+          assert Counter(s['source'] for s in data['sources']) == Counter(s['name'] for s in expected), 'Source names do not match inventory'
           print('Configured sources checked:', data['sources_checked'])
           print('Sources with candidates:', data['sources_with_candidates'])
           print('Unverified event records:', data['total_candidates'])
