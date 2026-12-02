@@ -1,0 +1,50 @@
+name: KJZY Replacement Sources Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test five proposed sources without publishing
+        run: |
+          python - <<'PY'
+          import json
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+          from kjzy_shared_collector import inspect
+          sources = [
+              {"source": "Jack London State Historic Park", "url": "https://jacklondonpark.com/events/"},
+              {"source": "Petaluma Chamber", "url": "https://business.petalumachamber.com/events/calendar"},
+              {"source": "Sebastopol Center for the Arts", "url": "https://www.sebarts.org/classes-lectures"},
+              {"source": "Creative Sonoma", "url": "https://creativesonoma.org/event/"},
+              {"source": "Sebastopol Community Cultural Center", "url": "https://seb.org/"},
+          ]
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              rows = list(pool.map(inspect, sources))
+          today = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+          for row in rows:
+              upcoming = [e for e in row["events"] if str(e.get("start_date", ""))[:10] >= today and str(e.get("start_date", ""))[:10].count("-") == 2]
+              complete = [e for e in upcoming if e.get("title") and e.get("venue") and isinstance(e.get("event_url"), str) and e["event_url"].startswith("https://")]
+              row["upcoming_iso_date_count"] = len(upcoming)
+              row["upcoming_with_title_venue_https_link"] = len(complete)
+              print(row["source"], row["status"], "records:", row["candidate_count"], "upcoming ISO dates:", len(upcoming), "with required fields:", len(complete))
+              print("Errors:", row["errors"])
+              for event in upcoming[:10]:
+                  print(json.dumps(event, ensure_ascii=False))
+          Path("replacement_sources_test.json").write_text(json.dumps({"read_only": True, "date_pacific": today, "sources": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
+          print("READ ONLY: candidates are not verified; no calendar changes.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: replacement-sources-test
+          path: replacement_sources_test.json
+          retention-days: 14
