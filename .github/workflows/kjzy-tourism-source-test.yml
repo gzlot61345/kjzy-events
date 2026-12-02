@@ -1,0 +1,59 @@
+name: KJZY Tourism Source Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probe official Tourism pages and raw dates
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+          from kjzy_shared_collector import fetch, Page, json_events
+          from concurrent.futures import ThreadPoolExecutor
+          urls = ["https://www.sonomacounty.com/events/", "https://www.sonomacounty.com/arts-culture/", "https://www.sonomacounty.com/entertainment/"]
+          def probe(url):
+              row = {"url": url, "events": [], "links": []}
+              try:
+                  final, kind, body = fetch(url)
+                  page = Page()
+                  page.feed(body)
+                  row["links"] = sorted(set(urljoin(final, x) for x in page.links if "/event/" in urlsplit(urljoin(final, x)).path))
+                  for script in page.scripts:
+                      try:
+                          row["events"].extend(json_events(json.loads(script)))
+                      except (ValueError, TypeError):
+                          pass
+                  row["status"] = "accessible"
+                  row["bytes"] = len(body.encode())
+              except Exception as exc:
+                  row["status"] = "failed"
+                  row["error"] = str(exc)
+              return row
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              rows = list(pool.map(probe, urls))
+          links = sorted(set(link for row in rows for link in row["links"] if urlsplit(link).hostname == "www.sonomacounty.com"))
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              details = list(pool.map(probe, links[:8]))
+          report = {"read_only": True, "indexes": rows, "sample_details": details}
+          Path("tourism_source_test.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+          for row in rows + details:
+              print(row["url"], row["status"], row.get("error", ""), "links:", len(row["links"]), "events:", len(row["events"]))
+              for e in row["events"][:12]:
+                  print(json.dumps(e, ensure_ascii=False))
+          print("READ ONLY: raw timestamps preserved; no publishing.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tourism-source-test
+          path: tourism_source_test.json
+          retention-days: 14
