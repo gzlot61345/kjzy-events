@@ -73,7 +73,7 @@ def main():
     report = json.loads(Path("kjzy_final_addition_review.json").read_text(encoding="utf-8"))
     candidates = [row for row in report["events"] if row["final_status"] == "ready_for_manual_publication_review"]
     existing_urls = {canonical_url(u) for u in re.findall(r'<div class="event">[\s\S]*?<a href="([^"]+)"', original)}
-    candidates = [r for r in candidates if canonical_url(r["url"]) not in existing_urls]
+    candidates = [r for r in candidates if r.get("verification_method") == "station_published" or canonical_url(r["url"]) not in existing_urls]
     updated, inserted = insert_preview(original, candidates)
     old_count = len(EVENT_RE.findall(original))
     new_count = len(EVENT_RE.findall(updated))
