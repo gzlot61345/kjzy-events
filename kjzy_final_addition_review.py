@@ -80,6 +80,91 @@ def same_date(existing, candidate_date):
     start = date(year, month, int(start_match.group(1))) if start_match else date(year, month, 1)
     return start <= target <= end
 
+
+def trusted_community_rows(calendar):
+    """Import explicit single-date listener listings from the station itself."""
+    from kjzy_community_calendar_discovery import CalendarParser, URL, DATE, TIME
+    from urllib.request import Request, urlopen
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    with urlopen(Request(URL, headers={"User-Agent": "Mozilla/5.0"}), timeout=25) as response:
+        if urlsplit(response.url).hostname not in ("kjzy.com", "www.kjzy.com"):
+            raise ValueError("Unexpected community calendar redirect")
+        raw = response.read(2000001)
+    if len(raw) > 2000000:
+        raise ValueError("Community calendar exceeds size limit")
+    parser = CalendarParser()
+    parser.feed(raw.decode("utf-8", errors="replace"))
+    tokens = parser.tokens
+    headings = [i for i,t in enumerate(tokens) if t["heading"]]
+    rows = []
+    for n,i in enumerate(headings):
+        before = tokens[max((headings[n-1]+1 if n else 0), i-5):i]
+        labels = [t["text"] for t in before]
+        dates = [s for s in labels if DATE.fullmatch(s) or s.lower() == "today"]
+        times = [s for s in labels if TIME.fullmatch(s)]
+        title = tokens[i]["text"]
+        if not dates:
+            continue
+        if len(dates) != 1 or any(s.lower() in ("thru","through","to") for s in labels):
+            print("KJZY TRUSTED RANGE NEEDS DATE EXTRACTION:", title)
+            continue
+        if not times:
+            print("KJZY TRUSTED TIME NOT PROVIDED:", title)
+            continue
+        label = dates[0]
+        if label.lower() == "today":
+            day = today
+        else:
+            m = re.search(r"([A-Za-z]+)\s+(\d{1,2})", label)
+            if not m:
+                continue
+            month = datetime.strptime(m.group(1).title(), "%B").month
+            options = []
+            for year in (today.year-1, today.year, today.year+1):
+                try:
+                    d = date(year, month, int(m.group(2)))
+                    if "," in label and d.strftime("%a").lower() != label.split(",")[0].lower():
+                        continue
+                    if today <= d <= today + timedelta(days=366):
+                        options.append(d)
+                except ValueError:
+                    pass
+            if len(options) != 1:
+                print("KJZY TRUSTED DATE UNRESOLVED:", title, label)
+                continue
+            day = options[0]
+        end = headings[n+1] if n+1 < len(headings) else len(tokens)
+        section = tokens[i+1:end]
+        location = ""
+        link = URL
+        for j,t in enumerate(section):
+            s = t["text"]
+            if s.lower().startswith("location:"):
+                location = s.split(":",1)[1].strip() or (section[j+1]["text"] if j+1 < len(section) else "")
+            if s.lower().rstrip(":") == "website":
+                for a in section[j:j+5]:
+                    if (a.get("href") or "").startswith("https://"):
+                        link = a["href"]
+                        break
+        if not location:
+            print("KJZY TRUSTED LOCATION NOT PROVIDED:", title)
+            continue
+        time = datetime.strptime(times[-1].split("-")[0].strip().upper(), "%I:%M %p").strftime("%I:%M %p").lstrip("0")
+        candidate = {"source":"KJZY Community Calendar", "title":title, "url":link,
+                     "date":day.isoformat(), "location":location, "time_pacific":time,
+                     "status":"trusted_station_source", "verification_method":"station_published"}
+        duplicate = any(same_date(e,candidate["date"]) and
+                        (similarity(e["title"],title)>=0.78 or
+                         (link != URL and canonical_url(e["url"])==canonical_url(link)))
+                        for e in calendar.events)
+        candidate["final_status"] = "hold_possible_duplicate" if duplicate else "ready_for_manual_publication_review"
+        rows.append(candidate)
+    print("KJZY TRUSTED SINGLE-DATE RECORDS:", len(rows))
+    return rows
+
+
 def main():
     calendar = Existing()
     calendar.feed(Path("SC_Events.html").read_text(encoding="utf-8"))
@@ -102,6 +187,14 @@ def main():
                 matches.append({"title": existing["title"], "reason": "similar_title_on_overlapping_date"})
         status = "hold_possible_duplicate" if matches else "ready_for_manual_publication_review"
         rows.append({**candidate, "final_status": status, "matching_existing_events": matches[:5]})
+    try:
+        trusted = trusted_community_rows(calendar)
+        for candidate in trusted:
+            if any(r["final_status"] == "ready_for_manual_publication_review" and r["date"] == candidate["date"] and similarity(r["title"], candidate["title"]) >= .78 for r in rows):
+                candidate["final_status"] = "hold_possible_duplicate"
+            rows.append(candidate)
+    except Exception as exc:
+        print("KJZY TRUSTED IMPORT FAILED:", str(exc))
     counts = dict(Counter(r["final_status"] for r in rows))
     result = {"read_only": True, "calendar_events_checked": len(calendar.events), "status_counts": counts, "events": rows,
               "note": "No geographic exclusion for Novato or San Francisco. Ready for manual review is NOT authorization for automatic publishing."}
