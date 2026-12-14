@@ -1,0 +1,28 @@
+name: KJZY V2 isolated test
+on:
+  push:
+    branches: [calendar-v2-test]
+    paths:
+      - kjzy_v2_test.py
+      - .github/workflows/kjzy-v2-test.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/calendar-v2-test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile kjzy_v2_test.py
+      - run: python kjzy_v2_test.py
+      - run: git diff --exit-code -- SC_Events.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kjzy-v2-preview
+          path: v2-output/
+          retention-days: 14
