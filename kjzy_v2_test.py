@@ -60,6 +60,44 @@ def main():
     retained, expired, original_count = baseline(original,today)
     collect()
     sources = json.loads(Path("kjzy_shared_collector_report.json").read_text())["sources"]
+    # Add calendar-specific API pilots independently of generic page access.
+    from kjzy_all_sources_probe import pilot
+    for source in sources:
+        if source["source"] not in ("Luther Burbank Center for the Arts — Official Events", "Happening in Sonoma County"):
+            continue
+        for p in pilot(source):
+            print("V2 API PILOT", source["source"], p["endpoint"], p["status"], p.get("count",0), p.get("error",""))
+            for e in p["events"]:
+                if not e.get("timezone") or not isinstance(e.get("venue"),str):
+                    continue
+                try:
+                    dt = datetime.fromisoformat(e["start_date"])
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=ZoneInfo(e["timezone"]))
+                    source["events"].append({"title":html.unescape(e["title"]), "start_date":dt.isoformat(),
+                        "event_url":e["url"],"venue":e["venue"],"format":"official_calendar_api"})
+                except (ValueError,TypeError,KeyError,AttributeError):
+                    continue
+        source["candidate_count"] = len(source["events"])
+        if source["events"]:
+            source["status"] = "candidates_found"
+    # Use the station's existing direct single-date extractor, not JSON-LD.
+    from kjzy_final_addition_review import Existing, trusted_community_rows
+    station = next(s for s in sources if s["source"] == "KJZY Community Calendar")
+    try:
+        existing = Existing()
+        existing.feed(original)
+        for e in trusted_community_rows(existing):
+            if e["final_status"] != "ready_for_manual_publication_review":
+                continue
+            dt = datetime.strptime(e["date"]+" "+e["time_pacific"], "%Y-%m-%d %I:%M %p").replace(tzinfo=PAC)
+            station["events"].append({"title":e["title"],"start_date":dt.isoformat(),
+                "venue":e["location"],"event_url":e["url"],"format":"station_direct"})
+        station["candidate_count"] = len(station["events"])
+        if station["events"]:
+            station["status"] = "candidates_found"
+    except Exception as exc:
+        station["errors"].append("Direct station import: "+str(exc))
     additions, held, stats = [], [], []
     keys = {(norm(r["title"]),r["date"]) for r in retained}
     for source in sources:
