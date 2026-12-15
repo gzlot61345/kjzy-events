@@ -39,7 +39,7 @@ jobs:
           cp SC_Events.html _site/SC_Events.html
           cp SC_Events.html _site/index.html
           cp -r v2 _site/v2
-          touch _site/.nojekyll
+              touch _site/.nojekyll
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
