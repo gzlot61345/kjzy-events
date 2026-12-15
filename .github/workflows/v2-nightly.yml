@@ -1,0 +1,30 @@
+name: KJZY v2 Nightly Test Updater
+
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-v2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          pip install requests beautifulsoup4 icalendar playwright
+          playwright install chromium
+      - name: Run v2 updater
+        run: python v2/update_v2.py
+      - name: Commit v2 events
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add v2/events.json
+          git diff --quiet --cached || (git commit -m "Update v2 events" && git push)
