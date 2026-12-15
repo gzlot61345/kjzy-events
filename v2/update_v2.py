@@ -49,7 +49,7 @@ for ical_url, default_venue in ICAL_SOURCES:
         print("iCal error:", ical_url, ex)
 
 # 3: Green Music Center (Static HTML)
-GMC_URL = "https://sonoma.edu" + "/all-events/"
+GMC_URL = "https://gmc.sonoma.edu" + "/all-events/"
 try:
     soup = BeautifulSoup(requests.get(GMC_URL, timeout=20).text, "html.parser")
     for card in soup.select("h3"):
