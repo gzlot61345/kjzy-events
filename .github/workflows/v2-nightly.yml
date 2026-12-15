@@ -7,10 +7,15 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
-  update-v2:
+  update-and-deploy-v2:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,3 +33,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add v2/events.json
           git diff --quiet --cached || (git commit -m "Update v2 events" && git push)
+      - name: Prepare combined site
+        run: |
+          mkdir -p _site
+          cp SC_Events.html _site/SC_Events.html
+          cp SC_Events.html _site/index.html
+          cp -r v2 _site/v2
+          touch _site/.nojekyll
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
