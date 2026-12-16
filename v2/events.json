@@ -1,30 +1,6 @@
 {
-  "updated": "December 15, 2026",
+  "updated": "December 16, 2026",
   "events": [
-    {
-      "start": "2026-12-15",
-      "end": "2026-12-15",
-      "label": "15",
-      "title": "Cicada Rhythm Dec 15, 2026 at 8:00 PM Hopmonk Tavern, Sebastopol",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1038977923n-cicada-rhythm"
-    },
-    {
-      "start": "2026-12-15",
-      "end": "2026-12-15",
-      "label": "15",
-      "title": "Pokey LaFarge Dec 15, 2026 at 7:00 PM Hopmonk Tavern, Sebastopol",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/108369696n-pokey-lafarge"
-    },
-    {
-      "start": "2026-12-15",
-      "end": "2026-12-15",
-      "label": "15",
-      "title": "Pokey LaFarge Dec 15, 2026 at 8:00 PM HopMonk Tavern Sebastopol, Sebastopol",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1448756s-pokey-lafarge"
-    },
     {
       "start": "2026-12-17",
       "end": "2026-12-17",
@@ -317,9 +293,9 @@
       "start": "2026-12-28",
       "end": "2026-12-28",
       "label": "28",
-      "title": "Dec 28 Tis the Season... Starring Snoopy! Snoopy's Home Ice",
+      "title": "Dec 28 Tis the Season... Starring Snoopy! 4:30 Ice Show Snoopy's Home Ice",
       "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/tis-the-season-starring-snoopy-/20178345/2026-12-28T18"
+      "url": "https://www.pressdemocrat.com/events/#!/details/tis-the-season-starring-snoopy-4-30-ice-show/20178344/2026-12-28T16"
     },
     {
       "start": "2026-12-31",
@@ -426,6 +402,14 @@
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3920186-out-loud-writers-hour"
     },
     {
+      "start": "2027-01-27",
+      "end": "2027-01-27",
+      "label": "27",
+      "title": "Powerhouse Ladies Jan 27, 2027 at 7:30 PM The California Theatre of Santa Rosa, Santa Rosa $28.00 - $36.00",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3966741-powerhouse-ladies"
+    },
+    {
       "start": "2027-01-30",
       "end": "2027-01-30",
       "label": "30",
@@ -434,17 +418,17 @@
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3964104-nightmare-show-8"
     },
     {
-      "start": "2027-12-14",
-      "end": "2027-12-14",
-      "label": "14",
+      "start": "2027-12-15",
+      "end": "2027-12-15",
+      "label": "15",
       "title": "eEdition",
       "venue": "Sonoma County",
       "url": "https://enewspaper.pressdemocrat.com/"
     },
     {
-      "start": "2027-12-14",
-      "end": "2027-12-14",
-      "label": "14",
+      "start": "2027-12-15",
+      "end": "2027-12-15",
+      "label": "15",
       "title": "Skip to content",
       "venue": "Sonoma County",
       "url": "https://www.pressdemocrat.com/events/#content"
