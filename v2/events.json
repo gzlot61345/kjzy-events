@@ -2,6 +2,22 @@
   "updated": "December 16, 2026",
   "events": [
     {
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "label": "16",
+      "title": "eEdition",
+      "venue": "Sonoma County",
+      "url": "https://enewspaper.pressdemocrat.com/"
+    },
+    {
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "label": "16",
+      "title": "Skip to content",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#content"
+    },
+    {
       "start": "2026-12-17",
       "end": "2026-12-17",
       "label": "17",
@@ -69,6 +85,14 @@
       "start": "2026-12-18",
       "end": "2026-12-18",
       "label": "18",
+      "title": "Dec 18 Thotty's Naughty Revue featuring Wax Poetic MAIN STREET THEATER",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#!/details/thotty-s-naughty-revue-featuring-wax-poetic/20552605/2026-12-18T19"
+    },
+    {
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "label": "18",
       "title": "Dirty Rotten Dance Party Dec 18, 2026 at 9:00 PM HopMonk Tavern Sebastopol, Sebastopol",
       "venue": "KJZY Local Events",
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1585617s-dirty-rotten-dance-party"
@@ -117,9 +141,9 @@
       "start": "2026-12-19",
       "end": "2026-12-19",
       "label": "19",
-      "title": "Dec 19 Brunch with Santa - presented by Gualala Arts Gualala Arts Center",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/brunch-with-santa-presented-by-gualala-arts/20199260/2026-12-19T11"
+      "title": "Djiin Dec 19, 2026 at 8:00 PM Hopmonk Tavern, Sebastopol",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1038644919n-djiin"
     },
     {
       "start": "2026-12-19",
@@ -290,14 +314,6 @@
       "url": "https://www.sonomamediagroup.com/event/sugarloaf-mushroom-hike/"
     },
     {
-      "start": "2026-12-28",
-      "end": "2026-12-28",
-      "label": "28",
-      "title": "Dec 28 Tis the Season... Starring Snoopy! 4:30 Ice Show Snoopy's Home Ice",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/tis-the-season-starring-snoopy-4-30-ice-show/20178344/2026-12-28T16"
-    },
-    {
       "start": "2026-12-31",
       "end": "2026-12-31",
       "label": "31",
@@ -418,20 +434,12 @@
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3964104-nightmare-show-8"
     },
     {
-      "start": "2027-12-15",
-      "end": "2027-12-15",
-      "label": "15",
-      "title": "eEdition",
+      "start": "2027-05-29",
+      "end": "2027-05-29",
+      "label": "29",
+      "title": "May 29 - May 30 ME LATE FEST Sonoma County Fairgrounds",
       "venue": "Sonoma County",
-      "url": "https://enewspaper.pressdemocrat.com/"
-    },
-    {
-      "start": "2027-12-15",
-      "end": "2027-12-15",
-      "label": "15",
-      "title": "Skip to content",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#content"
+      "url": "https://www.pressdemocrat.com/events/#!/details/me-late-fest/20559145/2027-05-29T12"
     }
   ]
 }
