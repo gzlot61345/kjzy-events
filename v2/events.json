@@ -1,21 +1,13 @@
 {
-  "updated": "December 16, 2026",
+  "updated": "December 17, 2026",
   "events": [
     {
-      "start": "2026-12-16",
-      "end": "2026-12-16",
-      "label": "16",
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "label": "17",
       "title": "eEdition",
       "venue": "Sonoma County",
       "url": "https://enewspaper.pressdemocrat.com/"
-    },
-    {
-      "start": "2026-12-16",
-      "end": "2026-12-16",
-      "label": "16",
-      "title": "Skip to content",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#content"
     },
     {
       "start": "2026-12-17",
@@ -40,6 +32,22 @@
       "title": "Nutcracker Magical Christmas Ballet Dec 17, 2026 at 7:00 PM Luther Burbank Center for the Arts, Santa Rosa",
       "venue": "KJZY Local Events",
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1469606s-nutcracker-magical-christmas-ballet"
+    },
+    {
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "label": "17",
+      "title": "Skip to content",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#content"
+    },
+    {
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "label": "17",
+      "title": "Thu, Dec. 17, 7:30-9:30pm",
+      "venue": "Sonoma County",
+      "url": "https://happeningsonomacounty.com/event/voctave-it-feels-like-christmas/"
     },
     {
       "start": "2026-12-17",
@@ -245,6 +253,14 @@
       "start": "2026-12-20",
       "end": "2026-12-20",
       "label": "20",
+      "title": "Skip to content",
+      "venue": "Sonoma County",
+      "url": "https://happeningsonomacounty.com/#content"
+    },
+    {
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "label": "20",
       "title": "Winter Craft Market",
       "venue": "390 Morris St., 390 Morris St, Sebastopol, CA, 95472, United States",
       "url": "https://www.sonomamediagroup.com/event/winter-craft-market/"
@@ -256,14 +272,6 @@
       "title": "Invierno en los Museos \u2013 A History Tour in Spanish",
       "venue": "Jack London State Historic Park, 2400 London Ranch Road, Glen Ellen, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/invierno-en-los-museos-a-history-tour-in-spanish/"
-    },
-    {
-      "start": "2026-12-24",
-      "end": "2026-12-24",
-      "label": "24",
-      "title": "Advertise With Us",
-      "venue": "Sonoma County",
-      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2026-12-24",
@@ -432,6 +440,14 @@
       "title": "Nightmare Show 8 Jan 30, 2027 at 7:30 PM The California Theatre of Santa Rosa, Santa Rosa $30.00 - $45.00",
       "venue": "KJZY Local Events",
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3964104-nightmare-show-8"
+    },
+    {
+      "start": "2027-05-29",
+      "end": "2027-05-29",
+      "label": "29",
+      "title": "Advertise With Us",
+      "venue": "Sonoma County",
+      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2027-05-29",
