@@ -1,70 +1,6 @@
 {
-  "updated": "December 17, 2026",
+  "updated": "December 18, 2026",
   "events": [
-    {
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "label": "17",
-      "title": "eEdition",
-      "venue": "Sonoma County",
-      "url": "https://enewspaper.pressdemocrat.com/"
-    },
-    {
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "label": "17",
-      "title": "Gal Musette Dec 17, 2026 at 6:00 PM Little Saint, Healdsburg",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1040956450n-gal-musette"
-    },
-    {
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "label": "17",
-      "title": "Nicolas Bearde celebrates Charles Brown @ The Brannan Center Dec 17, 2026 at 7:30 PM Brannan Center, Calistoga",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/108873160n-nicolas-bearde-celebrates-charles-brown-the-brannan-center"
-    },
-    {
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "label": "17",
-      "title": "Nutcracker Magical Christmas Ballet Dec 17, 2026 at 7:00 PM Luther Burbank Center for the Arts, Santa Rosa",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1469606s-nutcracker-magical-christmas-ballet"
-    },
-    {
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "label": "17",
-      "title": "Skip to content",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#content"
-    },
-    {
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "label": "17",
-      "title": "Thu, Dec. 17, 7:30-9:30pm",
-      "venue": "Sonoma County",
-      "url": "https://happeningsonomacounty.com/event/voctave-it-feels-like-christmas/"
-    },
-    {
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "label": "17",
-      "title": "Voctave, It Feels Like Christmas Dec 17, 2026 at 7:30 PM Weill Hall + Lawn at Green Music Center, Rohnert Park",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1472557s-voctave-it-feels-like-christmas"
-    },
-    {
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "label": "17",
-      "title": "Voctave: Sonoma, CA Dec 17, 2026 at 7:30 PM Green Music Center, Rohnert Park",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/108859216n-voctave-sonoma-ca"
-    },
     {
       "start": "2026-12-18",
       "end": "2026-12-18",
@@ -93,17 +29,25 @@
       "start": "2026-12-18",
       "end": "2026-12-18",
       "label": "18",
-      "title": "Dec 18 Thotty's Naughty Revue featuring Wax Poetic MAIN STREET THEATER",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/thotty-s-naughty-revue-featuring-wax-poetic/20552605/2026-12-18T19"
+      "title": "Dirty Rotten Dance Party Dec 18, 2026 at 9:00 PM HopMonk Tavern Sebastopol, Sebastopol",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1585617s-dirty-rotten-dance-party"
     },
     {
       "start": "2026-12-18",
       "end": "2026-12-18",
       "label": "18",
-      "title": "Dirty Rotten Dance Party Dec 18, 2026 at 9:00 PM HopMonk Tavern Sebastopol, Sebastopol",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1585617s-dirty-rotten-dance-party"
+      "title": "eEdition",
+      "venue": "Sonoma County",
+      "url": "https://enewspaper.pressdemocrat.com/"
+    },
+    {
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "label": "18",
+      "title": "Experience the magic of the Nutcracker at Spreckels Theater",
+      "venue": "Spreckels Performing Arts Center, 5409 Snyder Lane, Rohnert Park, CA, United States",
+      "url": "https://www.sonomamediagroup.com/event/experience-the-magic-of-the-nutcracker-at-spreckels-theater/2026-12-18/"
     },
     {
       "start": "2026-12-18",
@@ -130,6 +74,14 @@
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1039156228n-saint-thomas"
     },
     {
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "label": "18",
+      "title": "Skip to content",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#content"
+    },
+    {
       "start": "2026-12-19",
       "end": "2026-12-19",
       "label": "19",
@@ -149,9 +101,25 @@
       "start": "2026-12-19",
       "end": "2026-12-19",
       "label": "19",
-      "title": "Djiin Dec 19, 2026 at 8:00 PM Hopmonk Tavern, Sebastopol",
+      "title": "Dec 19 Brunch with Santa - presented by Gualala Arts Gualala Arts Center",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#!/details/brunch-with-santa-presented-by-gualala-arts/20199260/2026-12-19T11"
+    },
+    {
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "label": "19",
+      "title": "Dgiin Dec 19, 2026 at 8:00 PM Hopmonk Tavern, Sebastopol",
       "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1038644919n-djiin"
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1039823960n-dgiin"
+    },
+    {
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "label": "19",
+      "title": "DJIIN Dec 19, 2026 at 8:00 PM HopMonk Tavern Sebastopol, Sebastopol",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1509471s-djiin"
     },
     {
       "start": "2026-12-19",
@@ -160,6 +128,14 @@
       "title": "Duke Ellington Nutcracker Suite",
       "venue": "The Raven Performing Arts Theater, 115 North Street, Healdsburg, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/duke-ellington-nutcracker-suite/"
+    },
+    {
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "label": "19",
+      "title": "Experience the magic of the Nutcracker at Spreckels Theater",
+      "venue": "Spreckels Performing Arts Center, 5409 Snyder Lane, Rohnert Park, CA, United States",
+      "url": "https://www.sonomamediagroup.com/event/experience-the-magic-of-the-nutcracker-at-spreckels-theater/2026-12-19/"
     },
     {
       "start": "2026-12-19",
@@ -197,6 +173,14 @@
       "start": "2026-12-19",
       "end": "2026-12-19",
       "label": "19",
+      "title": "Sat, Dec. 19, 8:00pm",
+      "venue": "Sonoma County",
+      "url": "https://happeningsonomacounty.com/event/the-incubators-at-the-elephant-in-the-room/"
+    },
+    {
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "label": "19",
       "title": "Sugarloaf Nature Photography",
       "venue": "Sugarloaf Ridge State Park, 2605 Adobe Canyon Road, Kenwood, CA, 95452, United States",
       "url": "https://www.sonomamediagroup.com/event/sugarloaf-nature-photography/"
@@ -224,6 +208,22 @@
       "title": "Bubbles & Brunch at The Duckhorn Collection",
       "venue": "The Duckhorn Collection, 7257 Silverado Trail, Napa, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/bubbles-brunch-at-the-duckhorn-collection/"
+    },
+    {
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "label": "20",
+      "title": "Experience the magic of the Nutcracker at Spreckels Theater",
+      "venue": "Spreckels Performing Arts Center, 5409 Snyder Lane, Rohnert Park, CA, United States",
+      "url": "https://www.sonomamediagroup.com/event/experience-the-magic-of-the-nutcracker-at-spreckels-theater/2026-12-20/"
+    },
+    {
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "label": "20",
+      "title": "Monica Nevi Dec 20, 2026 at 7:30 PM Lost Church Santa Rosa, Santa Rosa",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/109107206n-monica-nevi"
     },
     {
       "start": "2026-12-20",
@@ -272,6 +272,22 @@
       "title": "Invierno en los Museos \u2013 A History Tour in Spanish",
       "venue": "Jack London State Historic Park, 2400 London Ranch Road, Glen Ellen, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/invierno-en-los-museos-a-history-tour-in-spanish/"
+    },
+    {
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "label": "21",
+      "title": "Winter Break Camp #1 Dec 21 - Dec 23, 2026 Foxtail Golf Club, Rohnert Park $210.00",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/41798579a-winter-break-camp-1"
+    },
+    {
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "label": "24",
+      "title": "Advertise With Us",
+      "venue": "Sonoma County",
+      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2026-12-24",
@@ -331,6 +347,14 @@
     },
     {
       "start": "2026-12-31",
+      "end": "2027-01-01",
+      "label": "Dec 31\u2013Jan 1",
+      "title": "Coyote Sonoma Presents Boots & Bubbles: A Country New Year's Eve Bash",
+      "venue": "Coyote Sonoma, 44F Mill Street, Healdsburg, CA, United States",
+      "url": "https://www.sonomamediagroup.com/event/coyote-sonoma-presents-boots-bubbles-a-country-new-years-eve-bash/"
+    },
+    {
+      "start": "2026-12-31",
       "end": "2026-12-31",
       "label": "31",
       "title": "NYE Early Bird Boogie!",
@@ -370,36 +394,12 @@
       "url": "https://www.sonomamediagroup.com/event/park-rx-beginner-hiking-for-fitness-2/2027-01-02/"
     },
     {
-      "start": "2027-01-03",
-      "end": "2027-01-03",
-      "label": "3",
-      "title": "Park Rx - Beginner Hiking for Fitness",
-      "venue": "Sugarloaf Ridge State Park, 2605 Adobe Canyon Road, Kenwood, CA, 95452, United States",
-      "url": "https://www.sonomamediagroup.com/event/park-rx-beginner-hiking-for-fitness-2/2027-01-03/"
-    },
-    {
-      "start": "2027-01-03",
-      "end": "2027-01-03",
-      "label": "3",
-      "title": "Park Rx - Tai Chi Flow",
-      "venue": "Sugarloaf Ridge State Park, 2605 Adobe Canyon Road, Kenwood, CA, 95452, United States",
-      "url": "https://www.sonomamediagroup.com/event/park-rx-tai-chi-flow-2/"
-    },
-    {
-      "start": "2027-01-03",
-      "end": "2027-01-03",
-      "label": "3",
-      "title": "Park Rx\u2014Tai Chi Flow Winter 2026",
-      "venue": "Sugarloaf Ridge State Park, 2605 Adobe Canyon Road, Kenwood, CA, 95452, United States",
-      "url": "https://www.sonomamediagroup.com/event/park-rx-tai-chi-flow-winter-2026-6/"
-    },
-    {
-      "start": "2027-01-09",
-      "end": "2027-01-09",
-      "label": "9",
-      "title": "Beethoven & Dvo\u0159\u00e1k",
-      "venue": "Green Music Center, 1801 E. Cotati Ave., Rohnert Park, CA, United States",
-      "url": "https://www.sonomamediagroup.com/event/beethoven-dvorak/2027-01-09/"
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "label": "7",
+      "title": "Powerhouse Ladies Jan 7, 2027 at 7:30 PM The California Theatre of Santa Rosa, Santa Rosa $28.00 - $36.00",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3966741-powerhouse-ladies"
     },
     {
       "start": "2027-01-09",
@@ -410,14 +410,6 @@
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3958241-petty-rocks"
     },
     {
-      "start": "2027-01-09",
-      "end": "2027-01-09",
-      "label": "9",
-      "title": "Sips & Stars",
-      "venue": "2605 Adobe Canyon Rd, 2605 Adobe Canyon Rd, Kenwood, CA, United States",
-      "url": "https://www.sonomamediagroup.com/event/sips-stars/"
-    },
-    {
       "start": "2027-01-21",
       "end": "2027-01-21",
       "label": "21",
@@ -426,28 +418,12 @@
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3920186-out-loud-writers-hour"
     },
     {
-      "start": "2027-01-27",
-      "end": "2027-01-27",
-      "label": "27",
-      "title": "Powerhouse Ladies Jan 27, 2027 at 7:30 PM The California Theatre of Santa Rosa, Santa Rosa $28.00 - $36.00",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3966741-powerhouse-ladies"
-    },
-    {
       "start": "2027-01-30",
       "end": "2027-01-30",
       "label": "30",
       "title": "Nightmare Show 8 Jan 30, 2027 at 7:30 PM The California Theatre of Santa Rosa, Santa Rosa $30.00 - $45.00",
       "venue": "KJZY Local Events",
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3964104-nightmare-show-8"
-    },
-    {
-      "start": "2027-05-29",
-      "end": "2027-05-29",
-      "label": "29",
-      "title": "Advertise With Us",
-      "venue": "Sonoma County",
-      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2027-05-29",
