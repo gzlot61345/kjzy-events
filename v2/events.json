@@ -1,34 +1,18 @@
 {
-  "updated": "December 21, 2026",
+  "updated": "December 22, 2026",
   "events": [
     {
-      "start": "2026-12-21",
-      "end": "2026-12-21",
-      "label": "21",
-      "title": "Country Line Dance Dec 21, 2026 at 6:00 PM HopMonk Tavern Sebastopol, Sebastopol",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1650656s-country-line-dance"
-    },
-    {
-      "start": "2026-12-21",
-      "end": "2026-12-21",
-      "label": "21",
+      "start": "2026-12-22",
+      "end": "2026-12-22",
+      "label": "22",
       "title": "eEdition",
       "venue": "Sonoma County",
       "url": "https://enewspaper.pressdemocrat.com/"
     },
     {
-      "start": "2026-12-21",
-      "end": "2026-12-21",
-      "label": "21",
-      "title": "Invierno en los Museos \u2013 A History Tour in Spanish",
-      "venue": "Jack London State Historic Park, 2400 London Ranch Road, Glen Ellen, CA, United States",
-      "url": "https://www.sonomamediagroup.com/event/invierno-en-los-museos-a-history-tour-in-spanish/"
-    },
-    {
-      "start": "2026-12-21",
-      "end": "2026-12-21",
-      "label": "21",
+      "start": "2026-12-22",
+      "end": "2026-12-22",
+      "label": "22",
       "title": "Skip to content",
       "venue": "Sonoma County",
       "url": "https://www.pressdemocrat.com/events/#content"
@@ -40,6 +24,14 @@
       "title": "Dave Koz & Friends Christmas Tour 2026 Dec 23, 2026 at 7:30 PM Luther Burbank Center for the Arts, Santa Rosa",
       "venue": "KJZY Local Events",
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/108595953n-dave-koz-friends-christmas-tour-2026"
+    },
+    {
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "label": "24",
+      "title": "Advertise With Us",
+      "venue": "Sonoma County",
+      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2026-12-24",
@@ -72,6 +64,14 @@
       "title": "Park Rx\u2014Group Fitness Hikes",
       "venue": "Sugarloaf Ridge State Park, 2605 Adobe Canyon Road, Kenwood, CA, 95452, United States",
       "url": "https://www.sonomamediagroup.com/event/park-rx-group-fitness-hikes-2/"
+    },
+    {
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "label": "26",
+      "title": "Sat, Dec. 26, 5:30pm",
+      "venue": "Sonoma County",
+      "url": "https://happeningsonomacounty.com/event/jacob-benning-at-murphys-5/"
     },
     {
       "start": "2026-12-27",
@@ -301,6 +301,14 @@
       "start": "2027-01-09",
       "end": "2027-01-09",
       "label": "9",
+      "title": "Jan 9 Down Home Mendonoma - presented by Gualala Arts LocalEyes Gualala Arts Center",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#!/details/down-home-mendonoma-presented-by-gualala-arts-localeyes/20095015/2027-01-09T18"
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "label": "9",
       "title": "Petty Rocks Jan 9, 2027 at 7:30 PM The California Theatre of Santa Rosa, Santa Rosa $22.00 - $30.00",
       "venue": "KJZY Local Events",
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3958241-petty-rocks"
@@ -317,25 +325,9 @@
       "start": "2027-01-10",
       "end": "2027-01-10",
       "label": "10",
-      "title": "Advertise With Us",
-      "venue": "Sonoma County",
-      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
-    },
-    {
-      "start": "2027-01-10",
-      "end": "2027-01-10",
-      "label": "10",
       "title": "Beethoven & Dvo\u0159\u00e1k",
       "venue": "Green Music Center, 1801 E. Cotati Ave., Rohnert Park, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/beethoven-dvorak/2027-01-10/"
-    },
-    {
-      "start": "2027-01-10",
-      "end": "2027-01-10",
-      "label": "10",
-      "title": "Jan 10 Miniature Worlds Made with Reclaimed Materials Petaluma Arts Center - Gallery (standing room)",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/miniature-worlds-made-with-reclaimed-materials/20535480/2027-01-10T12"
     },
     {
       "start": "2027-01-11",
@@ -419,6 +411,14 @@
     },
     {
       "start": "2027-01-30",
+      "end": "2027-01-30",
+      "label": "30",
+      "title": "2027 Annual All You Can Eat Crab Feed",
+      "venue": "Sebastopol Masonic Center, 373 N Main Street, Sebastopol, CA, United States",
+      "url": "https://www.sonomamediagroup.com/event/2027-annual-all-you-can-eat-crab-feed/"
+    },
+    {
+      "start": "2027-01-30",
       "end": "2027-01-31",
       "label": "30\u201331",
       "title": "Healdsburg Jazz WinterFest",
@@ -445,17 +445,17 @@
       "start": "2027-12-20",
       "end": "2027-12-20",
       "label": "20",
-      "title": "Mon, Dec. 20, 6:00PM-9:00PM",
+      "title": "Skip to content",
       "venue": "Sonoma County",
-      "url": "https://happeningsonomacounty.com/event/pro-jam-willy-jordan-at-the-california/"
+      "url": "https://happeningsonomacounty.com/#content"
     },
     {
       "start": "2027-12-20",
       "end": "2027-12-20",
       "label": "20",
-      "title": "Skip to content",
+      "title": "Special Open Tuesdays December 2026 Children's Museum of Sonoma County | Santa Rosa, CA 9:00 am 7.6 mi",
       "venue": "Sonoma County",
-      "url": "https://happeningsonomacounty.com/#content"
+      "url": "https://www.pressdemocrat.com/events/#!/details/special-open-tuesdays-december-2026/20611974/2026-12-22T09"
     }
   ]
 }
