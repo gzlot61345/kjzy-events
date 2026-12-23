@@ -1,22 +1,6 @@
 {
-  "updated": "December 22, 2026",
+  "updated": "December 23, 2026",
   "events": [
-    {
-      "start": "2026-12-22",
-      "end": "2026-12-22",
-      "label": "22",
-      "title": "eEdition",
-      "venue": "Sonoma County",
-      "url": "https://enewspaper.pressdemocrat.com/"
-    },
-    {
-      "start": "2026-12-22",
-      "end": "2026-12-22",
-      "label": "22",
-      "title": "Skip to content",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#content"
-    },
     {
       "start": "2026-12-23",
       "end": "2026-12-23",
@@ -26,12 +10,20 @@
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/108595953n-dave-koz-friends-christmas-tour-2026"
     },
     {
-      "start": "2026-12-24",
-      "end": "2026-12-24",
-      "label": "24",
-      "title": "Advertise With Us",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "label": "23",
+      "title": "eEdition",
       "venue": "Sonoma County",
-      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
+      "url": "https://enewspaper.pressdemocrat.com/"
+    },
+    {
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "label": "23",
+      "title": "Skip to content",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#content"
     },
     {
       "start": "2026-12-24",
@@ -293,6 +285,14 @@
       "start": "2027-01-09",
       "end": "2027-01-09",
       "label": "9",
+      "title": "Advertise With Us",
+      "venue": "Sonoma County",
+      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "label": "9",
       "title": "Beethoven & Dvo\u0159\u00e1k",
       "venue": "Green Music Center, 1801 E. Cotati Ave., Rohnert Park, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/beethoven-dvorak/2027-01-09/"
@@ -448,14 +448,6 @@
       "title": "Skip to content",
       "venue": "Sonoma County",
       "url": "https://happeningsonomacounty.com/#content"
-    },
-    {
-      "start": "2027-12-20",
-      "end": "2027-12-20",
-      "label": "20",
-      "title": "Special Open Tuesdays December 2026 Children's Museum of Sonoma County | Santa Rosa, CA 9:00 am 7.6 mi",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/special-open-tuesdays-december-2026/20611974/2026-12-22T09"
     }
   ]
 }
