@@ -1,22 +1,6 @@
 {
-  "updated": "December 25, 2026",
+  "updated": "December 26, 2026",
   "events": [
-    {
-      "start": "2026-12-25",
-      "end": "2026-12-25",
-      "label": "25",
-      "title": "eEdition",
-      "venue": "Sonoma County",
-      "url": "https://enewspaper.pressdemocrat.com/"
-    },
-    {
-      "start": "2026-12-25",
-      "end": "2026-12-25",
-      "label": "25",
-      "title": "Skip to content",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#content"
-    },
     {
       "start": "2026-12-26",
       "end": "2026-12-26",
@@ -24,6 +8,14 @@
       "title": "Callie Watts: Aroma Roasters Dec 26, 2026 at 2:00 PM A'Roma Roasters Coffee & Tea, Santa Rosa",
       "venue": "KJZY Local Events",
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/108572464n-callie-watts-aroma-roasters"
+    },
+    {
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "label": "26",
+      "title": "eEdition",
+      "venue": "Sonoma County",
+      "url": "https://enewspaper.pressdemocrat.com/"
     },
     {
       "start": "2026-12-26",
@@ -48,6 +40,14 @@
       "title": "Sat, Dec. 26, 5:30pm",
       "venue": "Sonoma County",
       "url": "https://happeningsonomacounty.com/event/jacob-benning-at-murphys-5/"
+    },
+    {
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "label": "26",
+      "title": "Skip to content",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#content"
     },
     {
       "start": "2026-12-27",
@@ -104,14 +104,6 @@
       "title": "Sugarloaf Mushroom Hike",
       "venue": "Sugarloaf Ridge State Park, 2605 Adobe Canyon Road, Kenwood, CA, 95452, United States",
       "url": "https://www.sonomamediagroup.com/event/sugarloaf-mushroom-hike/"
-    },
-    {
-      "start": "2026-12-28",
-      "end": "2026-12-28",
-      "label": "28",
-      "title": "Dec 28 Tis the Season... Starring Snoopy! Snoopy's Home Ice",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/tis-the-season-starring-snoopy-/20178345/2026-12-28T18"
     },
     {
       "start": "2026-12-28",
@@ -269,9 +261,25 @@
       "start": "2027-01-09",
       "end": "2027-01-09",
       "label": "9",
+      "title": "Advertise With Us",
+      "venue": "Sonoma County",
+      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "label": "9",
       "title": "Beethoven & Dvo\u0159\u00e1k",
       "venue": "Green Music Center, 1801 E. Cotati Ave., Rohnert Park, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/beethoven-dvorak/2027-01-09/"
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "label": "9",
+      "title": "Jan 9 Down Home Mendonoma - presented by Gualala Arts LocalEyes Gualala Arts Center",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#!/details/down-home-mendonoma-presented-by-gualala-arts-localeyes/20095015/2027-01-09T18"
     },
     {
       "start": "2027-01-09",
@@ -317,14 +325,6 @@
       "start": "2027-01-14",
       "end": "2027-01-14",
       "label": "14",
-      "title": "Advertise With Us",
-      "venue": "Sonoma County",
-      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
-    },
-    {
-      "start": "2027-01-14",
-      "end": "2027-01-14",
-      "label": "14",
       "title": "Crafting Curiosity: Advancing a Legacy of Agriculture & Making at the Eames Ranch",
       "venue": "Petaluma Arts Center, 230 Lakeville Street, Petaluma, CA, 94952, United States",
       "url": "https://www.sonomamediagroup.com/event/crafting-curiosity-advancing-a-legacy-of-agriculture-making-at-the-eames-ranch/"
@@ -336,6 +336,14 @@
       "title": "Bring Your Own Telescope",
       "venue": "2605 Adobe Canyon Rd, 2605 Adobe Canyon Rd, Kenwood, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/bring-your-own-telescope/"
+    },
+    {
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "label": "15",
+      "title": "Jan 15 Santa Rosa Growlers vs. Kenosha Knights Snoopy's Home Ice",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#!/details/santa-rosa-growlers-vs-kenosha-knights/19864998/2027-01-15T20"
     },
     {
       "start": "2027-01-16",
