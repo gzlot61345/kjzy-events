@@ -1,53 +1,21 @@
 {
-  "updated": "December 29, 2026",
+  "updated": "December 30, 2026",
   "events": [
     {
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "label": "29",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "label": "30",
       "title": "eEdition",
       "venue": "Sonoma County",
       "url": "https://enewspaper.pressdemocrat.com/"
     },
     {
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "label": "29",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "label": "30",
       "title": "Skip to content",
       "venue": "Sonoma County",
       "url": "https://www.pressdemocrat.com/events/#content"
-    },
-    {
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "label": "29",
-      "title": "Tchotchke Dec 29, 2026 at 8:00 PM Hopmonk Tavern, Sebastopol",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1040670865n-tchotchke"
-    },
-    {
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "label": "29",
-      "title": "The Lemon Twigs Dec 29, 2026 at 7:00 PM Hopmonk Tavern, Sebastopol",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/109053300n-the-lemon-twigs"
-    },
-    {
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "label": "29",
-      "title": "The Lemon Twigs Dec 29, 2026 at 8:00 PM HopMonk Tavern Sebastopol, Sebastopol",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1675716s-the-lemon-twigs"
-    },
-    {
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "label": "29",
-      "title": "Tue, Dec. 29, 8:00pm",
-      "venue": "Sonoma County",
-      "url": "https://happeningsonomacounty.com/event/the-lemon-twigsat-at-hopmonk-sebastopol/"
     },
     {
       "start": "2026-12-31",
@@ -130,6 +98,14 @@
       "url": "https://www.sonomamediagroup.com/event/first-day-hikes-at-sugarloaf/"
     },
     {
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "label": "1",
+      "title": "Friday, Jan. 1, , 3:00 -6:00 pm",
+      "venue": "Sonoma County",
+      "url": "https://happeningsonomacounty.com/event/hair-of-the-dog-show/"
+    },
+    {
       "start": "2027-01-02",
       "end": "2027-01-02",
       "label": "2",
@@ -197,9 +173,33 @@
       "start": "2027-01-07",
       "end": "2027-01-07",
       "label": "7",
-      "title": "Powerhouse Ladies Jan 7, 2027 at 7:30 PM The California Theatre of Santa Rosa, Santa Rosa $28.00 - $36.00",
+      "title": "Powerhouse Ladies Jan 7, 2027 at 7:30 PM The California Theatre of Santa Rosa, Santa Rosa",
       "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3966741-powerhouse-ladies"
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/109172183n-powerhouse-ladies"
+    },
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "label": "8",
+      "title": "Callie Watts: 4th Street Cellars Jan 8, 2027 at 6:00 PM 4th Street cellars, Santa Rosa",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/108814935n-callie-watts-4th-street-cellars"
+    },
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "label": "8",
+      "title": "Ellie James Music: Secret Song Club Jan 8, 2027 at 5:00 PM Inn At Occidental, Occidental",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/108792924n-ellie-james-music-secret-song-club"
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "label": "9",
+      "title": "Advertise With Us",
+      "venue": "Sonoma County",
+      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2027-01-09",
@@ -242,20 +242,20 @@
       "url": "https://www.sonomamediagroup.com/event/beethoven-dvorak/2027-01-10/"
     },
     {
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "label": "10",
+      "title": "Jan 10 Miniature Worlds Made with Reclaimed Materials Petaluma Arts Center - Gallery (standing room)",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#!/details/miniature-worlds-made-with-reclaimed-materials/20535480/2027-01-10T12"
+    },
+    {
       "start": "2027-01-11",
       "end": "2027-01-11",
       "label": "11",
       "title": "Beethoven & Dvo\u0159\u00e1k",
       "venue": "Green Music Center, 1801 E. Cotati Ave., Rohnert Park, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/beethoven-dvorak/2027-01-11/"
-    },
-    {
-      "start": "2027-01-14",
-      "end": "2027-01-14",
-      "label": "14",
-      "title": "Advertise With Us",
-      "venue": "Sonoma County",
-      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2027-01-14",
@@ -274,12 +274,12 @@
       "url": "https://www.sonomamediagroup.com/event/bring-your-own-telescope/"
     },
     {
-      "start": "2027-01-15",
-      "end": "2027-01-15",
-      "label": "15",
-      "title": "Jan 15 Santa Rosa Growlers vs. Kenosha Knights Snoopy's Home Ice",
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "label": "16",
+      "title": "Jan 16 Santa Rosa Growlers vs. Kenosha Knights Snoopy's Home Ice",
       "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/santa-rosa-growlers-vs-kenosha-knights/19864998/2027-01-15T20"
+      "url": "https://www.pressdemocrat.com/events/#!/details/santa-rosa-growlers-vs-kenosha-knights/19864999/2027-01-16T20"
     },
     {
       "start": "2027-01-16",
@@ -416,14 +416,6 @@
       "title": "Skip to content",
       "venue": "Sonoma County",
       "url": "https://happeningsonomacounty.com/#content"
-    },
-    {
-      "start": "2027-12-20",
-      "end": "2027-12-20",
-      "label": "20",
-      "title": "Special Open Tuesdays December 2026 Children's Museum of Sonoma County | Santa Rosa, CA 9:00 am 7.6 mi",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/special-open-tuesdays-december-2026/20611974/2026-12-29T09"
     }
   ]
 }
