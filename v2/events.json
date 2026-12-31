@@ -1,22 +1,6 @@
 {
-  "updated": "December 30, 2026",
+  "updated": "December 31, 2026",
   "events": [
-    {
-      "start": "2026-12-30",
-      "end": "2026-12-30",
-      "label": "30",
-      "title": "eEdition",
-      "venue": "Sonoma County",
-      "url": "https://enewspaper.pressdemocrat.com/"
-    },
-    {
-      "start": "2026-12-30",
-      "end": "2026-12-30",
-      "label": "30",
-      "title": "Skip to content",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#content"
-    },
     {
       "start": "2026-12-31",
       "end": "2026-12-31",
@@ -32,6 +16,14 @@
       "title": "Coyote Sonoma Presents Boots & Bubbles: A Country New Year's Eve Bash",
       "venue": "Coyote Sonoma, 44F Mill Street, Healdsburg, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/coyote-sonoma-presents-boots-bubbles-a-country-new-years-eve-bash/"
+    },
+    {
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "label": "31",
+      "title": "eEdition",
+      "venue": "Sonoma County",
+      "url": "https://enewspaper.pressdemocrat.com/"
     },
     {
       "start": "2026-12-31",
@@ -56,6 +48,14 @@
       "title": "Sacha Robotti Dec 31, 2026 at 8:00 PM Flamingo Resort, Santa Rosa",
       "venue": "KJZY Local Events",
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/109008944n-sacha-robotti"
+    },
+    {
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "label": "31",
+      "title": "Skip to content",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#content"
     },
     {
       "start": "2026-12-31",
@@ -197,25 +197,9 @@
       "start": "2027-01-09",
       "end": "2027-01-09",
       "label": "9",
-      "title": "Advertise With Us",
-      "venue": "Sonoma County",
-      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
-    },
-    {
-      "start": "2027-01-09",
-      "end": "2027-01-09",
-      "label": "9",
       "title": "Beethoven & Dvo\u0159\u00e1k",
       "venue": "Green Music Center, 1801 E. Cotati Ave., Rohnert Park, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/beethoven-dvorak/2027-01-09/"
-    },
-    {
-      "start": "2027-01-09",
-      "end": "2027-01-09",
-      "label": "9",
-      "title": "Jan 9 Down Home Mendonoma - presented by Gualala Arts LocalEyes Gualala Arts Center",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/down-home-mendonoma-presented-by-gualala-arts-localeyes/20095015/2027-01-09T18"
     },
     {
       "start": "2027-01-09",
@@ -232,6 +216,14 @@
       "title": "Sips & Stars",
       "venue": "2605 Adobe Canyon Rd, 2605 Adobe Canyon Rd, Kenwood, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/sips-stars/"
+    },
+    {
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "label": "10",
+      "title": "Advertise With Us",
+      "venue": "Sonoma County",
+      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2027-01-10",
@@ -277,14 +269,6 @@
       "start": "2027-01-16",
       "end": "2027-01-16",
       "label": "16",
-      "title": "Jan 16 Santa Rosa Growlers vs. Kenosha Knights Snoopy's Home Ice",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#!/details/santa-rosa-growlers-vs-kenosha-knights/19864999/2027-01-16T20"
-    },
-    {
-      "start": "2027-01-16",
-      "end": "2027-01-16",
-      "label": "16",
       "title": "Lunar New Year Festival",
       "venue": "425 7th Street, 425 7th Street, Santa Rosa, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/lunar-new-year-festival-2/"
@@ -296,6 +280,14 @@
       "title": "Winter Treasures: Salamanders, Lichen & Mosses, & A Waterfall",
       "venue": "Sugarloaf Ridge State Park, 2605 Adobe Canyon Road, Kenwood, CA, 95452, United States",
       "url": "https://www.sonomamediagroup.com/event/winter-treasures-salamanders-lichen-mosses-a-waterfall/"
+    },
+    {
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "label": "17",
+      "title": "Jan 17 Greg Anderson Piano - presented by Gualala Arts Chamber Music Series Gualala Arts Center",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#!/details/greg-anderson-piano-presented-by-gualala-arts-chamber-music-series/19733563/2027-01-17T16"
     },
     {
       "start": "2027-01-21",
