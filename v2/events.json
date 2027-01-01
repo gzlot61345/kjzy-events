@@ -1,78 +1,6 @@
 {
-  "updated": "December 31, 2026",
+  "updated": "January 01, 2027",
   "events": [
-    {
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "label": "31",
-      "title": "Cheers to 120 Years - A NYE Celebration Supporting the Petaluma Museum",
-      "venue": "20 Fourth Street, 20 Fourth Street, Petaluma, CA, United States",
-      "url": "https://www.sonomamediagroup.com/event/cheers-to-120-years-a-nye-celebration-supporting-the-petaluma-museum/"
-    },
-    {
-      "start": "2026-12-31",
-      "end": "2027-01-01",
-      "label": "Dec 31\u2013Jan 1",
-      "title": "Coyote Sonoma Presents Boots & Bubbles: A Country New Year's Eve Bash",
-      "venue": "Coyote Sonoma, 44F Mill Street, Healdsburg, CA, United States",
-      "url": "https://www.sonomamediagroup.com/event/coyote-sonoma-presents-boots-bubbles-a-country-new-years-eve-bash/"
-    },
-    {
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "label": "31",
-      "title": "eEdition",
-      "venue": "Sonoma County",
-      "url": "https://enewspaper.pressdemocrat.com/"
-    },
-    {
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "label": "31",
-      "title": "New Year's Eve with Aqua Nett Dec 31, 2026 at 9:00 PM Spancky's, Cotati",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/109133992n-new-year-s-eve-with-aqua-nett"
-    },
-    {
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "label": "31",
-      "title": "NYE Early Bird Boogie!",
-      "venue": "390 Morris St., 390 Morris St, Sebastopol, CA, 95472, United States",
-      "url": "https://www.sonomamediagroup.com/event/nye-early-bird-boogie/"
-    },
-    {
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "label": "31",
-      "title": "Sacha Robotti Dec 31, 2026 at 8:00 PM Flamingo Resort, Santa Rosa",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/109008944n-sacha-robotti"
-    },
-    {
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "label": "31",
-      "title": "Skip to content",
-      "venue": "Sonoma County",
-      "url": "https://www.pressdemocrat.com/events/#content"
-    },
-    {
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "label": "31",
-      "title": "The Country Countdown Dec 31, 2026 at 8:00 PM The Council at Graton Resort & Casino, Rohnert Park",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/45327041t-the-country-countdown"
-    },
-    {
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "label": "31",
-      "title": "Velvet & Velour: A NYE Revue Dec 31, 2026 at 9:00 PM The California Theatre of Santa Rosa, Santa Rosa $60.00",
-      "venue": "KJZY Local Events",
-      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/3927968-velvet-velour-a-nye-revue"
-    },
     {
       "start": "2027-01-01",
       "end": "2027-01-01",
@@ -93,6 +21,14 @@
       "start": "2027-01-01",
       "end": "2027-01-01",
       "label": "1",
+      "title": "eEdition",
+      "venue": "Sonoma County",
+      "url": "https://enewspaper.pressdemocrat.com/"
+    },
+    {
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "label": "1",
       "title": "First Day Hikes at Sugarloaf",
       "venue": "Sugarloaf Ridge State Park, 2605 Adobe Canyon Road, Kenwood, CA, 95452, United States",
       "url": "https://www.sonomamediagroup.com/event/first-day-hikes-at-sugarloaf/"
@@ -101,9 +37,9 @@
       "start": "2027-01-01",
       "end": "2027-01-01",
       "label": "1",
-      "title": "Friday, Jan. 1, , 3:00 -6:00 pm",
+      "title": "Skip to content",
       "venue": "Sonoma County",
-      "url": "https://happeningsonomacounty.com/event/hair-of-the-dog-show/"
+      "url": "https://www.pressdemocrat.com/events/#content"
     },
     {
       "start": "2027-01-02",
@@ -189,9 +125,57 @@
       "start": "2027-01-08",
       "end": "2027-01-08",
       "label": "8",
+      "title": "Colby Lee Swift Jan 8, 2027 at 7:00 PM Graton Casino, Santa Rosa",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/109053742n-colby-lee-swift"
+    },
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "label": "8",
+      "title": "David J Jan 8, 2027 at 7:00 PM The California Theatre of Santa Rosa, Santa Rosa",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1040852443n-david-j"
+    },
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "label": "8",
       "title": "Ellie James Music: Secret Song Club Jan 8, 2027 at 5:00 PM Inn At Occidental, Occidental",
       "venue": "KJZY Local Events",
       "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/108792924n-ellie-james-music-secret-song-club"
+    },
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "label": "8",
+      "title": "Greg Anton Jan 8, 2027 at 8:00 PM Hopmonk Tavern, Sebastopol",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1040621565n-greg-anton"
+    },
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "label": "8",
+      "title": "Koe Wetzel Jan 8, 2027 at 8:00 PM The Event at Graton, Rohnert Park",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1681494s-koe-wetzel"
+    },
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "label": "8",
+      "title": "Koe Wetzel: Hot Country Nights w/ Froggy 92.9 Jan 8, 2027 at 7:00 PM Graton Resort & Casino, Rohnert Park",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1040746998n-koe-wetzel-hot-country-nights-w-froggy-92-9"
+    },
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "label": "8",
+      "title": "The Anton Collection Jan 8, 2027 at 8:00 PM HopMonk Tavern Sebastopol, Sebastopol",
+      "venue": "KJZY Local Events",
+      "url": "https://kjzy.com/local-events?_evDiscoveryPath=/event/1746103s-the-anton-collection"
     },
     {
       "start": "2027-01-09",
@@ -216,14 +200,6 @@
       "title": "Sips & Stars",
       "venue": "2605 Adobe Canyon Rd, 2605 Adobe Canyon Rd, Kenwood, CA, United States",
       "url": "https://www.sonomamediagroup.com/event/sips-stars/"
-    },
-    {
-      "start": "2027-01-10",
-      "end": "2027-01-10",
-      "label": "10",
-      "title": "Advertise With Us",
-      "venue": "Sonoma County",
-      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2027-01-10",
@@ -266,6 +242,14 @@
       "url": "https://www.sonomamediagroup.com/event/bring-your-own-telescope/"
     },
     {
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "label": "15",
+      "title": "Jan 15 Santa Rosa Growlers vs. Kenosha Knights Snoopy's Home Ice",
+      "venue": "Sonoma County",
+      "url": "https://www.pressdemocrat.com/events/#!/details/santa-rosa-growlers-vs-kenosha-knights/19864998/2027-01-15T20"
+    },
+    {
       "start": "2027-01-16",
       "end": "2027-01-16",
       "label": "16",
@@ -280,6 +264,14 @@
       "title": "Winter Treasures: Salamanders, Lichen & Mosses, & A Waterfall",
       "venue": "Sugarloaf Ridge State Park, 2605 Adobe Canyon Road, Kenwood, CA, 95452, United States",
       "url": "https://www.sonomamediagroup.com/event/winter-treasures-salamanders-lichen-mosses-a-waterfall/"
+    },
+    {
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "label": "17",
+      "title": "Advertise With Us",
+      "venue": "Sonoma County",
+      "url": "https://hub.cityspark.com/promote/SRPressDemocrat?utm_medium=internal&utm_source=portal&utm_campaign=portal-adv-with-us"
     },
     {
       "start": "2027-01-17",
@@ -402,12 +394,28 @@
       "url": "https://www.sonomamediagroup.com/event/of-myths-masters/2027-02-07/"
     },
     {
-      "start": "2027-12-20",
-      "end": "2027-12-20",
+      "start": "2027-02-07",
+      "end": "2027-02-07",
+      "label": "7",
+      "title": "The Wizard of Oz at Cinnabar Theater",
+      "venue": "Evert B. Person Theater at Sonoma State University, 1801 E. Cotati Ave., Rohnert Park, CA, United States",
+      "url": "https://www.sonomamediagroup.com/event/the-wizard-of-oz-at-cinnabar-theater/"
+    },
+    {
+      "start": "2027-02-08",
+      "end": "2027-02-08",
+      "label": "8",
+      "title": "Of Myths & Masters",
+      "venue": "Green Music Center, 1801 E. Cotati Ave., Rohnert Park, CA, United States",
+      "url": "https://www.sonomamediagroup.com/event/of-myths-masters/2027-02-08/"
+    },
+    {
+      "start": "2027-02-20",
+      "end": "2027-02-20",
       "label": "20",
-      "title": "Skip to content",
-      "venue": "Sonoma County",
-      "url": "https://happeningsonomacounty.com/#content"
+      "title": "Russian River Fungi Fest",
+      "venue": "Downtown Guerneville, Guerneville, CA, United States",
+      "url": "https://www.sonomamediagroup.com/event/russian-river-fungi-fest/2027-02-20/"
     }
   ]
 }
